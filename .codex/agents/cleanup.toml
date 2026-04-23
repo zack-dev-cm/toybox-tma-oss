@@ -1,0 +1,4 @@
+name = "cleanup"
+description = "Reduces stale docs, generated artifacts, and repeated review findings."
+model = "gpt-5.4"
+reasoning_effort = "high"

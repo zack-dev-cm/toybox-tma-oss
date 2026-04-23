@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#fff7e6" />
+    <title>Toybox Mini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="chrome" id="chrome">
+        <button id="parentBtn" class="iconBtn" type="button" aria-label="Parent area">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v7a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 0 1 6 0v3H9Z"
+              fill="currentColor"
+            />
+          </svg>
+          <span id="parentBtnText" class="iconBtn__text">Parent</span>
+        </button>
+
+        <div class="brand" aria-label="Toybox Mini">
+          <div class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 56 56" width="44" height="44" aria-hidden="true">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffe06b" />
+                  <stop offset="1" stop-color="#ff7a00" />
+                </linearGradient>
+              </defs>
+              <rect x="8" y="16" width="40" height="28" rx="14" fill="url(#g)" />
+              <rect x="14" y="24" width="8" height="8" rx="4" fill="rgba(30,26,20,0.90)" />
+              <rect x="34" y="24" width="8" height="8" rx="4" fill="rgba(30,26,20,0.90)" />
+              <path
+                d="M22 36c3 3 9 3 12 0"
+                fill="none"
+                stroke="rgba(30,26,20,0.90)"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="brand__text">
+            <div class="brand__name">Toybox Mini</div>
+            <div id="subtitle" class="brand__sub">Calm mini games for toddlers</div>
+          </div>
+        </div>
+
+        <button id="soundBtn" class="iconBtn" type="button" aria-label="Sound">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              d="M11 5 7.4 8H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h3.4L11 19V5Z"
+              fill="currentColor"
+              opacity="0.92"
+            />
+            <path
+              id="soundWave"
+              d="M15.5 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.92"
+            />
+          </svg>
+          <span id="soundBtnText" class="iconBtn__text">Sound</span>
+        </button>
+      </header>
+
+      <main class="stage" id="stage">
+        <section class="screen screen--center" data-screen="welcome">
+          <div class="wrap">
+            <div class="hero">
+              <div class="hero__art" aria-hidden="true">
+                <img
+                  src="./assets/concepts/A1_mascot.png"
+                  alt=""
+                  width="320"
+                  height="320"
+                  class="hero__img"
+                  decoding="async"
+                />
+              </div>
+              <div class="card">
+                <div class="kicker" id="welcomeKicker">For parents</div>
+                <h1 class="h1" id="welcomeTitle">Calm, toddler-first mini games</h1>
+                <p class="lead" id="welcomeLead">
+                  Big tap targets, gentle feedback, clean endings. Best inside Telegram.
+                </p>
+                <div class="pillRow" role="list" aria-label="Highlights">
+                  <div class="pill" role="listitem" id="pillNoAds">No ads</div>
+                  <div class="pill" role="listitem" id="pillKidMode">Kid Mode</div>
+                  <div class="pill" role="listitem" id="pillShort">2-5 min</div>
+                </div>
+                <div class="actions">
+                  <button id="welcomeStartBtn" class="btn btn--primary" type="button">Start</button>
+                  <button id="welcomeSkipBtn" class="btn btn--ghost" type="button">Skip</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="setup">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="setupKicker">Setup</div>
+              <h2 class="h2" id="setupTitle">Make it right for your child</h2>
+
+              <div class="field">
+                <div class="field__label" id="ageLabel">Age band</div>
+                <div class="seg" role="radiogroup" aria-label="Age band">
+                  <button class="seg__btn" type="button" data-age="1-2">1-2</button>
+                  <button class="seg__btn" type="button" data-age="2-3">2-3</button>
+                  <button class="seg__btn" type="button" data-age="3-4">3-4</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field__label" id="langLabel">Language</div>
+                <div class="seg" role="radiogroup" aria-label="Language">
+                  <button class="seg__btn" type="button" data-lang="en">EN</button>
+                  <button class="seg__btn" type="button" data-lang="ru">RU</button>
+                  <button class="seg__btn" type="button" data-lang="es">ES</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field__label" id="audioLabel">Audio</div>
+                <div class="seg" role="radiogroup" aria-label="Audio">
+                  <button class="seg__btn" type="button" data-audio="off" id="audioOff">Off</button>
+                  <button class="seg__btn" type="button" data-audio="gentle" id="audioGentle">Gentle</button>
+                  <button class="seg__btn" type="button" data-audio="full" id="audioFull">Full</button>
+                </div>
+                <div class="hint" id="audioHint">You can change this anytime in the Parent area.</div>
+              </div>
+
+              <div class="actions">
+                <button id="setupBackBtn" class="btn btn--ghost" type="button">Back</button>
+                <button id="setupContinueBtn" class="btn btn--primary" type="button">Continue</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="privacy">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="privacyKicker">Privacy</div>
+              <h2 class="h2" id="privacyTitle">Kids-first by default</h2>
+
+              <div class="list">
+                <div class="list__item" id="privacyNoAds">
+                  <div class="list__dot" aria-hidden="true"></div>
+                  <div>
+                    <div class="list__k">No ads</div>
+                    <div class="list__v">Kid Mode avoids external links and keeps controls simple.</div>
+                  </div>
+                </div>
+                <div class="list__item" id="privacyData">
+                  <div class="list__dot" aria-hidden="true"></div>
+                  <div>
+                    <div class="list__k">Minimal data</div>
+                    <div class="list__v">We store anonymous scores to show progress and (optionally) a leaderboard.</div>
+                  </div>
+                </div>
+                <div class="list__item" id="privacyTelegram">
+                  <div class="list__dot" aria-hidden="true"></div>
+                  <div>
+                    <div class="list__k">Best inside Telegram</div>
+                    <div class="list__v">Outside Telegram, you can still play, and optionally log in to save scores.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="privacyBackBtn" class="btn btn--ghost" type="button">Back</button>
+                <button id="privacyContinueBtn" class="btn btn--primary" type="button">Continue</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="toybox">
+          <div class="wrap">
+            <div class="toybox">
+              <h2 class="kidH" id="toyboxTitle">Toybox</h2>
+              <div class="grid" role="list" aria-label="Activities">
+                <button class="tile tile--a" type="button" data-activity="colors" role="listitem">
+                  <div class="tile__icon" aria-hidden="true">
+                    <img
+                      src="./assets/icons/colors.png"
+                      alt=""
+                      width="44"
+                      height="44"
+                      decoding="async"
+                      loading="eager"
+                    />
+                  </div>
+                  <div class="tile__label" id="tileColors">Colors</div>
+                </button>
+                <button class="tile tile--b" type="button" data-activity="shapes" role="listitem">
+                  <div class="tile__icon" aria-hidden="true">
+                    <img src="./assets/icons/shapes.png" alt="" width="44" height="44" decoding="async" />
+                  </div>
+                  <div class="tile__label" id="tileShapes">Shapes</div>
+                </button>
+                <button class="tile tile--c" type="button" data-activity="sounds" role="listitem">
+                  <div class="tile__icon" aria-hidden="true">
+                    <img src="./assets/icons/sounds.png" alt="" width="44" height="44" decoding="async" />
+                  </div>
+                  <div class="tile__label" id="tileSounds">Sounds</div>
+                </button>
+                <button class="tile tile--d" type="button" data-activity="build" role="listitem">
+                  <div class="tile__icon" aria-hidden="true">
+                    <img src="./assets/icons/build.png" alt="" width="44" height="44" decoding="async" />
+                  </div>
+                  <div class="tile__label" id="tileBuild">Build</div>
+                </button>
+                <button class="tile tile--e" type="button" data-activity="stories" role="listitem">
+                  <div class="tile__icon" aria-hidden="true">
+                    <img src="./assets/icons/stories.png" alt="" width="44" height="44" decoding="async" />
+                  </div>
+                  <div class="tile__label" id="tileStories">Stories</div>
+                </button>
+              </div>
+
+              <div class="toybox__bar">
+                <button id="stickerBookBtn" class="btn btn--soft" type="button">Sticker Book</button>
+                <div class="toybox__meta">
+                  <div class="toybox__k" id="toyboxMetaK">Today</div>
+                  <div class="toybox__v"><span id="todayScore">0</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen--center" data-screen="intro">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="introKicker">Mini game</div>
+              <h2 class="h2" id="introTitle">Honey Pop</h2>
+              <p class="lead" id="introDesc"></p>
+              <div class="gesture" aria-hidden="true">
+                <div class="gesture__tap"></div>
+                <div class="gesture__ring"></div>
+              </div>
+              <div class="actions">
+                <button id="introBackBtn" class="btn btn--ghost" type="button">Back</button>
+                <button id="introStartBtn" class="btn btn--primary" type="button">Tap to begin</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen--full" data-screen="play">
+          <div class="play">
+            <div class="playHud">
+              <div class="playHud__left">
+                <button id="playHomeBtn" class="miniBtn" type="button" aria-label="Toybox">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M12 3 3 11h3v10h5v-6h2v6h5V11h3L12 3Z" fill="currentColor" />
+                  </svg>
+                </button>
+                <div class="target">
+                  <div class="target__k" id="targetK">Tap</div>
+                  <div class="target__v">
+                    <span id="targetSwatch" class="target__swatch" aria-hidden="true"></span>
+                    <span id="targetText">RED</span>
+                  </div>
+                </div>
+              </div>
+              <div class="playHud__right">
+                <div class="meter">
+                  <div class="meter__k" id="meterK">Collected</div>
+                  <div class="meter__v"><span id="score">0</span></div>
+                </div>
+                <div class="meter meter--time">
+                  <div class="meter__k" id="timeK">Time</div>
+                  <div class="meter__v"><span id="timeLeft">0</span></div>
+                </div>
+                <button id="playDoneBtn" class="miniBtn" type="button" aria-label="Done">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path
+                      d="M7 12.5 10.5 16 17 8.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <canvas id="canvas" class="playCanvas"></canvas>
+          </div>
+        </section>
+
+        <section class="screen screen--center" data-screen="reward">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="rewardKicker">Sticker</div>
+              <h2 class="h2" id="rewardTitle">Nice work</h2>
+              <p class="lead" id="rewardDesc"></p>
+
+              <div class="stickers" id="stickerGrid" aria-label="Sticker book"></div>
+
+              <div class="actions">
+                <button id="rewardToyboxBtn" class="btn btn--ghost" type="button">Toybox</button>
+                <button id="rewardReplayBtn" class="btn btn--primary" type="button">Play again</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen screen--center" data-screen="gate">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="gateKicker">Parent gate</div>
+              <h2 class="h2" id="gateTitle">Quick check</h2>
+              <p class="lead" id="gateDesc">Answer to open the Parent area.</p>
+
+              <div class="gateQ" aria-live="polite">
+                <div id="gateQuestion" class="gateQ__q">3 + 4 = ?</div>
+              </div>
+
+              <div class="gateAns" role="group" aria-label="Answers">
+                <button class="btn btn--soft gateAns__btn" type="button" data-gate-answer="a">7</button>
+                <button class="btn btn--soft gateAns__btn" type="button" data-gate-answer="b">8</button>
+                <button class="btn btn--soft gateAns__btn" type="button" data-gate-answer="c">6</button>
+              </div>
+
+              <div class="actions">
+                <button id="gateBackBtn" class="btn btn--ghost" type="button">Back</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="parent">
+          <div class="wrap">
+            <div class="card">
+              <div class="kicker" id="parentKicker">Parent area</div>
+              <h2 class="h2" id="parentTitle">Settings and progress</h2>
+
+              <div class="parentGrid">
+                <div class="parentCard">
+                  <div class="parentCard__h" id="parentSettingsH">Settings</div>
+                  <div class="parentCard__row">
+                    <div class="parentCard__k" id="parentAgeK">Age</div>
+                    <div class="seg seg--sm" role="radiogroup" aria-label="Age band (parent)">
+                      <button class="seg__btn" type="button" data-age="1-2">1-2</button>
+                      <button class="seg__btn" type="button" data-age="2-3">2-3</button>
+                      <button class="seg__btn" type="button" data-age="3-4">3-4</button>
+                    </div>
+                  </div>
+                  <div class="parentCard__row">
+                    <div class="parentCard__k" id="parentLangK">Language</div>
+                    <div class="seg seg--sm" role="radiogroup" aria-label="Language (parent)">
+                      <button class="seg__btn" type="button" data-lang="en">EN</button>
+                      <button class="seg__btn" type="button" data-lang="ru">RU</button>
+                      <button class="seg__btn" type="button" data-lang="es">ES</button>
+                    </div>
+                  </div>
+                  <div class="parentCard__row">
+                    <div class="parentCard__k" id="parentSessionK">Session</div>
+                    <div class="seg seg--sm" role="radiogroup" aria-label="Session length (parent)">
+                      <button class="seg__btn" type="button" data-session="120">2m</button>
+                      <button class="seg__btn" type="button" data-session="180">3m</button>
+                      <button class="seg__btn" type="button" data-session="300">5m</button>
+                    </div>
+                  </div>
+                  <div class="parentCard__row">
+                    <div class="parentCard__k" id="parentKidModeK">Kid Mode</div>
+                    <button id="kidModeToggle" class="btn btn--soft btn--toggle" type="button">ON</button>
+                  </div>
+                </div>
+
+                <div class="parentCard">
+                  <div class="parentCard__h" id="parentProgressH">Progress</div>
+                  <div class="progressRow">
+                    <div class="progressStat">
+                      <div class="progressStat__k" id="bestLabel">Best</div>
+                      <div class="progressStat__v" id="bestScore">0</div>
+                    </div>
+                    <div class="progressStat">
+                      <div class="progressStat__k" id="dailyLabel">Today</div>
+                      <div class="progressStat__v" id="dailyBest">0</div>
+                    </div>
+                    <div class="progressStat">
+                      <div class="progressStat__k" id="stickerLabel">Stickers</div>
+                      <div class="progressStat__v" id="stickerCount">0</div>
+                    </div>
+                  </div>
+                  <div class="hint" id="progressHint">
+                    Progress is stored anonymously. Best UX is inside Telegram.
+                  </div>
+                </div>
+
+                <div class="parentCard">
+                  <div class="parentCard__h" id="parentBoardH">Leaderboard (optional)</div>
+                  <details class="board" id="boardDetails">
+                    <summary class="board__summary">
+                      <span class="board__title" id="boardTitle">Top scores</span>
+                      <span class="board__range" id="boardRange">7 days</span>
+                    </summary>
+                    <div class="board__body">
+                      <ol id="leaderboardList" class="board__list" aria-label="Leaderboard"></ol>
+                      <div class="hint" id="boardHint">Works best inside Telegram.</div>
+                    </div>
+                  </details>
+                </div>
+
+                <div class="parentCard" id="webLoginCard" hidden>
+                  <div class="parentCard__h" id="webLoginTitle">Login with Telegram</div>
+                  <div class="hint" id="webLoginDesc">Log in to save scores in web mode.</div>
+                  <div class="weblogin__widget" id="webLoginWidget"></div>
+                  <button id="webLogoutBtn" class="btn btn--soft" type="button" hidden>Logout</button>
+                </div>
+              </div>
+
+              <div class="actions">
+                <button id="parentCloseBtn" class="btn btn--primary" type="button">Back to Kid Mode</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="foot" id="foot">
+        <div class="foot__hint" id="footHint"></div>
+      </footer>
+    </div>
+
+    <script defer src="./app.js"></script>
+  </body>
+</html>

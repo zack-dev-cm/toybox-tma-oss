@@ -1,0 +1,4 @@
+name = "evolver"
+description = "Runs controlled experiments for Toybox Mini UX and verification wording."
+model = "gpt-5.4"
+reasoning_effort = "high"

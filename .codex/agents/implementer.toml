@@ -1,0 +1,4 @@
+name = "implementer"
+description = "Makes focused Toybox Mini code and documentation changes with tests."
+model = "gpt-5.4"
+reasoning_effort = "high"

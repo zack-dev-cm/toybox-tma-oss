@@ -1,0 +1,4 @@
+name = "reviewer"
+description = "Reviews Toybox Mini security, leak, auth, and release-surface risks."
+model = "gpt-5.4"
+reasoning_effort = "high"
